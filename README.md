@@ -1,6 +1,6 @@
 # Strikethrough — Full-stack todo
 
-React (Vite) + Tailwind CSS frontend, Node.js + Express API, in-memory data store. Supports **adding** and **deleting** tasks; no database setup required.
+React (Vite) + Tailwind CSS frontend, Node.js + Express API, in-memory data store. The UI shows a **month calendar** with **per-day tasks**, **complete/incomplete** toggles, a **day progress bar**, a **streak** (consecutive days with at least one completed task, ending today), and **quick add** from the date strip. Supports **add**, **update completion**, and **delete**; no database setup required.
 
 ## Prerequisites
 
@@ -30,8 +30,9 @@ The dev server proxies `/api/*` to the API, so open the Vite URL in the browser 
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/api/todos` | List all todos |
-| `POST` | `/api/todos` | Body: `{ "text": "string" }` — create a todo |
+| `GET` | `/api/todos` | List all todos (each includes `completed: boolean`) |
+| `POST` | `/api/todos` | Body: `{ "text", "date"?: "YYYY-MM-DD", "startTime"?, "endTime"?, "category"?, "priority"? }` — `category` must be one of: `Work`, `Personal`, `Health & Fitness`, `Side Project`, `Learning` (default `Work`). New todos have `completed: false`. Invalid fields return `400`. |
+| `PATCH` | `/api/todos/:id` | Body: `{ "completed": true \| false }` — toggles completion. `400` if `completed` is not a boolean. |
 | `DELETE` | `/api/todos/:id` | Remove a todo by id |
 
 ## Production build (frontend)

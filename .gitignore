@@ -5,3 +5,7 @@ dist
 .env
 .env.*
 
+
+
+frontend/package-lock.json
+backend/package-lock.json
